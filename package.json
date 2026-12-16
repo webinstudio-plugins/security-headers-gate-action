@@ -1,0 +1,11 @@
+{
+  "name": "security-headers-gate-action",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Drop-in GitHub Action CI/CD gate for HTTP Security Headers (SecurityHeaders.com April 2026 API sunset alternative).",
+  "scripts": {
+    "test": "node --test test/index.test.mjs"
+  },
+  "license": "MIT"
+}

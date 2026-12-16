@@ -1,0 +1,40 @@
+name: 'SecurityHeaders CI Gate (SecurityHeaders.com Alt)'
+author: 'Webin Studio'
+description: 'Drop-in CI/CD HTTP Security Headers grader (A+ to F) replacing SecurityHeaders.com API (April 2026 sunset) with 20-URL batch gate & live README badge.'
+
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  urls:
+    description: 'Comma-separated HTTPS URLs to grade (up to 2 URLs free with no key, up to 20 URLs with Webin API key).'
+    required: true
+  min-grade:
+    description: 'Minimum passing grade (A+, A, B, C, D, E, F). Default: B.'
+    required: false
+    default: 'B'
+  fail-on-below-grade:
+    description: 'Fail the workflow step when any URL scores below min-grade (true/false).'
+    required: false
+    default: 'true'
+  api-key:
+    description: 'Optional Webin Studio API key (free 25-call trial via POST /v1/trial-key or $19/mo Pro) for 20-URL batch gating & full remediation patches.'
+    required: false
+    default: ''
+  api-base-url:
+    description: 'Base URL for Webin Studio SecurityHeaders API.'
+    required: false
+    default: 'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev'
+
+outputs:
+  passed:
+    description: 'Boolean string (true/false) indicating whether all URLs met min-grade.'
+  lowest-grade:
+    description: 'Lowest grade observed across scanned URLs.'
+  results-json:
+    description: 'Compact JSON array of per-URL grade, score, and missing headers.'
+
+runs:
+  using: 'node20'
+  main: 'index.js'
